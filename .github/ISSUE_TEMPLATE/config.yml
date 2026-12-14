@@ -1,0 +1,13 @@
+# What a person is offered when they open an issue here: the form in this folder, then the links below.
+# Corrections to the data have one queue, in the software repository, so nothing is reported twice.
+blank_issues_enabled: false
+contact_links:
+  - name: A correction to the game data
+    url: https://github.com/HeroicFiend/heroic-4e-main/issues/new?template=2-data-correction.yml
+    about: An entry differs from the printed book or its errata. The form is in the software repository. A pull request here that edits the row is welcome too.
+  - name: A bug while playing on the hosted site
+    url: https://heroic4e.com/bugs
+    about: Report it in the app, with the bug button. Those reports go to the site's own tracker, where players can follow them and vote.
+  - name: A question, or help with your own copy
+    url: https://heroic4e.com
+    about: The project's Discord server is linked from the hosted site.

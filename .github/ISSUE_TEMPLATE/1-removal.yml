@@ -1,0 +1,33 @@
+name: Ask for something to be removed
+description: You wrote or hold rights in something in this repository and want it changed or taken out.
+labels: ["removal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Requests are acted on promptly. `NOTICE.md` says who owns what.
+
+        If you would rather not write in public, send a private message to a moderator on the project's Discord server instead. It is linked from the hosted site.
+  - type: textarea
+    id: what
+    attributes:
+      label: What should be removed or changed
+      description: Name the entries, or the file and line. For homebrew, the entry names are enough.
+    validations:
+      required: true
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who is asking
+      options:
+        - I wrote it
+        - I hold rights in it, or speak for the person or company that does
+        - Someone else
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else we should know
+    validations:
+      required: false

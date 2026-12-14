@@ -1,0 +1,7 @@
+# Row files are kept byte for byte as the pack holds them: no line-ending conversion.
+*.jsonl -text
+
+*.json text eol=lf
+*.mjs text eol=lf
+*.md text eol=lf
+*.yml text eol=lf

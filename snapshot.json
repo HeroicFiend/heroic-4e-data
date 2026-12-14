@@ -1,0 +1,745 @@
+{
+  "format": "heroic4e-data-pack",
+  "formatVersion": 1,
+  "createdAt": "2026-12-14T22:55:42.455Z",
+  "postgresVersion": "16.16",
+  "migrations": [
+    "001_core_schema.sql",
+    "002_user_schema.sql",
+    "003_promote_columns_and_firebase_auth.sql",
+    "004_enrichment_columns.sql",
+    "005_dm_promoted_columns.sql",
+    "006_curation_patches.sql",
+    "007_saved_characters.sql",
+    "008_data_fixes.sql",
+    "009_homebrew_flag.sql",
+    "010_builder_recommendations.sql",
+    "011_rule_node_patches.sql",
+    "012_dragonborn_errata.sql",
+    "013_fighter_skill_training_errata.sql",
+    "013_order_adept_will_errata.sql",
+    "014_community_data_adoptions.sql",
+    "015_verified_item_corrections.sql",
+    "016_hybrid_ardent_mantle_power.sql",
+    "017_order_adept_will_errata.sql",
+    "018_channel_divinity_keyword.sql",
+    "019_monster_templates_themes_compendium.sql",
+    "020_hybrid_trained_skills_phb3.sql",
+    "021_backfill_monster_role_columns.sql",
+    "022_cb_community_fixes.sql",
+    "023_dupe_specifics_restore.sql",
+    "024_draconic_spellcaster_thunder.sql",
+    "025_lightning_rush_complete.sql",
+    "026_companion_powers.sql",
+    "027_normalize_feat_tiers.sql",
+    "028_thunder_feats_rules.sql",
+    "029_ghost_template_compendium.sql",
+    "030_ed_relationships_backfill.sql",
+    "031_area_size_statadds.sql",
+    "032_quickhit_waistband_rules.sql",
+    "033_white_lotus_reminders.sql",
+    "034_reminder_batch_1.sql",
+    "035_reminder_batch_2.sql",
+    "036_reminder_batch_3.sql",
+    "037_servitude_in_death.sql",
+    "038_healing_bonus_items.sql",
+    "039_healing_reminders_2.sql",
+    "040_weapon_of_healing.sql",
+    "041_reminder_batch_4.sql",
+    "042_healer_cleric_channels.sql",
+    "043_rageblood_armor_regen.sql",
+    "044_monster_text_cleanup.sql",
+    "045_reminder_batch_5.sql",
+    "046_graph_backfill.sql",
+    "047_marilith_take15_space.sql",
+    "048_augment_blocks.sql",
+    "049_dragonborn_abilities.sql",
+    "050_background_skill_rules.sql",
+    "051_power_level_mismatches.sql",
+    "052_search_text_rebuild.sql",
+    "053_search_text_field_keys.sql",
+    "054_trait_package_grants_edges.sql",
+    "055_wave1_data_fixes.sql",
+    "056_authored_entries.sql",
+    "057_wave2_data_fixes.sql",
+    "058_book_confirmed_monster_fixes.sql",
+    "059_rules_clarifications.sql",
+    "060_rules_clarifications_2.sql",
+    "061_monster_type_size_backfill.sql",
+    "062_monster_origin_subtype_backfill.sql",
+    "063_kapak_duplicate_ability_nodes.sql",
+    "064_dragonborn_abilities_redo.sql",
+    "065_cdj_hybrid_atwill_selects.sql",
+    "066_arid_desert_shield_clause.sql",
+    "067_race_power_edges.sql",
+    "068_scarred_healer_features.sql",
+    "069_eladrin_skill_benefits.sql",
+    "070_pacifist_healer_raw.sql",
+    "071_class_combat_role.sql",
+    "072_hybrid_monk_sentinel_options.sql",
+    "073_direbeast_shield_armor_field.sql",
+    "075_eladrin_education_dedupe.sql",
+    "076_ritual_categories.sql",
+    "077_assassin_shade_form_default.sql",
+    "078_dragon405_attack_lines_widow_poison.sql",
+    "079_versatile_expertise_staff_dagger_implements.sql",
+    "080_hunter_aspects_of_the_wild.sql",
+    "081_warlord_chainmail_light_shield.sql",
+    "082_battle_inspiration_text.sql",
+    "083_practiced_study_feat.sql",
+    "084_desert_wind_mental_crucible_increase.sql",
+    "085_pact_weapon_wearing_flag.sql",
+    "086_practiced_study_free_practice.sql",
+    "087_background_extra_language.sql",
+    "088_data_patches_1103.sql",
+    "089_data_patches_lanes_1103.sql",
+    "090_data_patches_1105.sql",
+    "091_hexblade_elemental_pact_1105.sql",
+    "092_data_patches_b_rules2_1105.sql",
+    "093_hybrid_executioner_blackguard_1105.sql",
+    "094_knights_range_1105.sql",
+    "095_hybrid_cavalier_virtue_atwill_1106.sql",
+    "096_whip_group_kensei_focus_1112.sql",
+    "097_level26_no_class_utility_1129.sql",
+    "098_warforged_goliath_unprinted_011_1205.sql",
+    "099_paragon_multiclassing_no_hybrid_talent_1205.sql",
+    "103_zone_text_typos_1206.sql",
+    "104_skill_ability_swaps_1211.sql",
+    "105_power_line_order_1212.sql",
+    "106_site_content.sql",
+    "107_site_content_book_tables.sql"
+  ],
+  "lastMigration": "107_site_content_book_tables.sql",
+  "hash": "sha256 over each row line (UTF-8) followed by one newline, rows in primary-key order",
+  "tables": [
+    {
+      "name": "import_runs",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid"
+        },
+        {
+          "name": "source_system",
+          "type": "text"
+        },
+        {
+          "name": "source_file",
+          "type": "text"
+        },
+        {
+          "name": "source_hash",
+          "type": "text"
+        },
+        {
+          "name": "started_at",
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "finished_at",
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        },
+        {
+          "name": "element_count",
+          "type": "integer"
+        },
+        {
+          "name": "error_count",
+          "type": "integer"
+        },
+        {
+          "name": "options",
+          "type": "jsonb"
+        },
+        {
+          "name": "notes",
+          "type": "text"
+        }
+      ],
+      "primaryKey": [
+        "id"
+      ],
+      "rows": 2,
+      "sha256": "1ff0b5bc510978db95f7bb4dc4e97e590a5ca1abddd89f195e5a808da23dc5f3"
+    },
+    {
+      "name": "source_books",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "abbreviation",
+          "type": "text"
+        },
+        {
+          "name": "book_type",
+          "type": "text"
+        },
+        {
+          "name": "publisher",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone"
+        }
+      ],
+      "primaryKey": [
+        "id"
+      ],
+      "rows": 1269,
+      "sha256": "90bb29f19ef56b148c190bd44aa317b3657d5134b17c9bc09926f93e875909d0"
+    },
+    {
+      "name": "curation_patterns",
+      "columns": [
+        {
+          "name": "id",
+          "type": "text"
+        },
+        {
+          "name": "description",
+          "type": "text"
+        },
+        {
+          "name": "affected_field",
+          "type": "text"
+        },
+        {
+          "name": "match_rule",
+          "type": "text"
+        },
+        {
+          "name": "transform_rule",
+          "type": "text"
+        },
+        {
+          "name": "confidence",
+          "type": "text"
+        },
+        {
+          "name": "entry_count",
+          "type": "integer"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone"
+        }
+      ],
+      "primaryKey": [
+        "id"
+      ],
+      "rows": 13,
+      "sha256": "422b7d1500a94cdd1c789b148bc065d836a198415b200ca659a0de9c170fe5c6"
+    },
+    {
+      "name": "entries",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid"
+        },
+        {
+          "name": "internal_id",
+          "type": "text"
+        },
+        {
+          "name": "category",
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "level",
+          "type": "integer"
+        },
+        {
+          "name": "tier",
+          "type": "text"
+        },
+        {
+          "name": "source_book",
+          "type": "text"
+        },
+        {
+          "name": "source_book_id",
+          "type": "uuid"
+        },
+        {
+          "name": "keywords",
+          "type": "text[]"
+        },
+        {
+          "name": "action_type",
+          "type": "text"
+        },
+        {
+          "name": "power_usage",
+          "type": "text"
+        },
+        {
+          "name": "power_type",
+          "type": "text"
+        },
+        {
+          "name": "fields",
+          "type": "jsonb"
+        },
+        {
+          "name": "flavor",
+          "type": "text"
+        },
+        {
+          "name": "description",
+          "type": "text"
+        },
+        {
+          "name": "rules_text",
+          "type": "text"
+        },
+        {
+          "name": "search_text",
+          "type": "text"
+        },
+        {
+          "name": "search_vector",
+          "type": "tsvector"
+        },
+        {
+          "name": "source_system",
+          "type": "text"
+        },
+        {
+          "name": "first_import_id",
+          "type": "uuid"
+        },
+        {
+          "name": "last_import_id",
+          "type": "uuid"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "class_name",
+          "type": "text"
+        },
+        {
+          "name": "attack_type",
+          "type": "text"
+        },
+        {
+          "name": "display_text",
+          "type": "text"
+        },
+        {
+          "name": "short_description",
+          "type": "text"
+        },
+        {
+          "name": "magic_item_type",
+          "type": "text"
+        },
+        {
+          "name": "rarity",
+          "type": "text"
+        },
+        {
+          "name": "item_slot",
+          "type": "text"
+        },
+        {
+          "name": "gold_cost",
+          "type": "integer"
+        },
+        {
+          "name": "prereqs",
+          "type": "text"
+        },
+        {
+          "name": "print_prereqs",
+          "type": "text"
+        },
+        {
+          "name": "attack_type_base",
+          "type": "text"
+        },
+        {
+          "name": "combat_role",
+          "type": "text"
+        },
+        {
+          "name": "group_role",
+          "type": "text"
+        },
+        {
+          "name": "creature_size",
+          "type": "text"
+        },
+        {
+          "name": "creature_type",
+          "type": "text"
+        },
+        {
+          "name": "is_homebrew",
+          "type": "boolean"
+        },
+        {
+          "name": "homebrew_source",
+          "type": "text"
+        },
+        {
+          "name": "creature_origin",
+          "type": "text"
+        },
+        {
+          "name": "field_order",
+          "type": "text[]"
+        }
+      ],
+      "primaryKey": [
+        "id"
+      ],
+      "rows": 43445,
+      "sha256": "70fd5f7c058e0d3438541786b793510575d30d2d0dc65fe7b53bc304db57ce92"
+    },
+    {
+      "name": "raw_elements",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid"
+        },
+        {
+          "name": "import_run_id",
+          "type": "uuid"
+        },
+        {
+          "name": "internal_id",
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "element_type",
+          "type": "text"
+        },
+        {
+          "name": "category",
+          "type": "text"
+        },
+        {
+          "name": "source_book",
+          "type": "text"
+        },
+        {
+          "name": "revision_date",
+          "type": "text"
+        },
+        {
+          "name": "prereqs",
+          "type": "text"
+        },
+        {
+          "name": "print_prereqs",
+          "type": "text"
+        },
+        {
+          "name": "flavor",
+          "type": "text"
+        },
+        {
+          "name": "specifics",
+          "type": "jsonb"
+        },
+        {
+          "name": "rules",
+          "type": "jsonb"
+        },
+        {
+          "name": "category_refs",
+          "type": "text[]"
+        },
+        {
+          "name": "narrative_text",
+          "type": "text"
+        },
+        {
+          "name": "raw_xml",
+          "type": "text"
+        }
+      ],
+      "primaryKey": [
+        "id"
+      ],
+      "rows": 38293,
+      "sha256": "c38bd34dbc71d75e06532a10113b904d3b50361ae90e52de545972b870f44abf"
+    },
+    {
+      "name": "entry_relationships",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid"
+        },
+        {
+          "name": "from_entry_id",
+          "type": "uuid"
+        },
+        {
+          "name": "to_entry_id",
+          "type": "uuid"
+        },
+        {
+          "name": "relationship",
+          "type": "text"
+        },
+        {
+          "name": "metadata",
+          "type": "jsonb"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone"
+        }
+      ],
+      "primaryKey": [
+        "id"
+      ],
+      "rows": 26350,
+      "sha256": "455c3a981462416274c2069657c066b834a5ebf3fc80cec04737595cc7c89b70"
+    },
+    {
+      "name": "enrichments",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid"
+        },
+        {
+          "name": "entry_id",
+          "type": "uuid"
+        },
+        {
+          "name": "field",
+          "type": "text"
+        },
+        {
+          "name": "value",
+          "type": "text"
+        },
+        {
+          "name": "source",
+          "type": "text"
+        },
+        {
+          "name": "confidence",
+          "type": "text"
+        },
+        {
+          "name": "reason",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone"
+        }
+      ],
+      "primaryKey": [
+        "id"
+      ],
+      "rows": 12,
+      "sha256": "69a0557640d087d0bbbe1e6521f1141a0508de6b244054f1e7cad4dcf3dd4dfe"
+    },
+    {
+      "name": "curation_patches",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid"
+        },
+        {
+          "name": "entry_id",
+          "type": "uuid"
+        },
+        {
+          "name": "internal_id",
+          "type": "text"
+        },
+        {
+          "name": "category",
+          "type": "text"
+        },
+        {
+          "name": "field",
+          "type": "text"
+        },
+        {
+          "name": "original_value",
+          "type": "text"
+        },
+        {
+          "name": "patched_value",
+          "type": "text"
+        },
+        {
+          "name": "reason",
+          "type": "text"
+        },
+        {
+          "name": "confidence",
+          "type": "text"
+        },
+        {
+          "name": "patch_type",
+          "type": "text"
+        },
+        {
+          "name": "pattern_id",
+          "type": "text"
+        },
+        {
+          "name": "source_system",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone"
+        },
+        {
+          "name": "applied_at",
+          "type": "timestamp with time zone"
+        }
+      ],
+      "primaryKey": [
+        "id"
+      ],
+      "rows": 596,
+      "sha256": "77e2e86c68b569e81972c52efab3d93faf102996c34217e3e28ed80dcf67600a"
+    },
+    {
+      "name": "builder_recommendations",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid"
+        },
+        {
+          "name": "category",
+          "type": "text"
+        },
+        {
+          "name": "context_class",
+          "type": "text"
+        },
+        {
+          "name": "context_race",
+          "type": "text"
+        },
+        {
+          "name": "context_level_min",
+          "type": "integer"
+        },
+        {
+          "name": "context_level_max",
+          "type": "integer"
+        },
+        {
+          "name": "entry_id",
+          "type": "uuid"
+        },
+        {
+          "name": "score",
+          "type": "double precision"
+        },
+        {
+          "name": "reason",
+          "type": "text"
+        },
+        {
+          "name": "source",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone"
+        }
+      ],
+      "primaryKey": [
+        "id"
+      ],
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "site_content",
+      "columns": [
+        {
+          "name": "key",
+          "type": "text"
+        },
+        {
+          "name": "format",
+          "type": "integer"
+        },
+        {
+          "name": "content",
+          "type": "jsonb"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone"
+        }
+      ],
+      "primaryKey": [
+        "key"
+      ],
+      "rows": 3,
+      "sha256": "df40362c6c82b99138208749a856d2b280879a3e12a9633c4db7a887ce7bbdc5"
+    }
+  ],
+  "scrubbed": [
+    {
+      "table": "import_runs",
+      "column": "source_file",
+      "value": null,
+      "reason": "a file path on the machine that ran the import"
+    },
+    {
+      "table": "import_runs",
+      "column": "options",
+      "value": {},
+      "reason": "the importer's command-line options on that machine"
+    },
+    {
+      "table": "import_runs",
+      "column": "notes",
+      "value": null,
+      "reason": "free-text notes written at import time"
+    }
+  ],
+  "notice": "The game data in a pack is not written by this project and is not licensed by it. It is offered for convenience and is taken down if its owner asks. To ask, open an issue in the repository that published this pack, or send a private message to a moderator on that project's Discord server."
+}

@@ -1,0 +1,29 @@
+# Checks the scripts and the data files on every pull request and on every push to main.
+# It needs no secret and no network beyond the checkout.
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22.x'
+      - name: The scripts' own tests
+        run: node --test tools/tools.test.mjs
+      - name: The data files
+        run: node tools/check.mjs
